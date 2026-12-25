@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to ten the admissible lists contain each of the ten labels once, with neither zero nor eleven. A duplicate or an omitted entry violates List.Perm.",
+      "clause": "permutation-domain",
+      "conclusion": "Both statements and the Lean binder consider all of the symmetric group before imposing the irreducibility condition.",
+      "definitions": "List.range' 1 n contains n consecutive labels starting at one. List.Perm preserves both length and multiplicities. Reading the entry at position i as the image of i gives exactly one permutation for each such list.",
+      "dependencies": "The meaning of the domain uses the length parameter of List.range' and the multiplicity-preserving relation List.Perm. No enumeration of the group is assumed.",
+      "hypotheses": "The length and bijectivity requirements follow from list permutation. No pattern class, order of the permutation or restriction on its cycle lengths enters the domain.",
+      "nonvacuity": "The increasing list of all labels witnesses membership at each size. Reversing it also yields an admissible list and satisfies the later irreducibility premise.",
+      "quantifiers": "Every integer at least ten is a natural number. Lean quantifies over all those sizes and, independently at each size, over every list representing a permutation.",
+      "scope_and_credit": "Archer and Laudone define one-line notation in Section 2 of both versions. Their Section 6 discusses the whole symmetric group independently of the earlier pattern-avoidance results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If there is only one cycle, the scan selects only n. If every label is fixed, all labels survive the filter and the output is the increasing list.",
+      "clause": "cycle-order",
+      "conclusion": "The increasing range preserves the order of the maxima under filtering. flatMap concatenates the selected words, so erasing parentheses produces each label exactly once and permits a second application on the same domain.",
+      "definitions": "The successor of x occurs at zero-based index x minus one. The cycle word begins at m and follows successive images until just before its first return. IsLeader requires every member of that word to be at most m.",
+      "dependencies": "The filter uses the decidable leader predicate. Iteration follows the permutation itself, and flatMap keeps the order within each cycle as well as between leaders.",
+      "hypotheses": "The permutation premise partitions the labels into disjoint finite orbits. Each orbit has exactly one maximum, which qualifies as its leader. Every other starting point in that orbit encounters a larger label.",
+      "nonvacuity": "For the one-line permutation [2,1,4,3] the cycles start at two and four, in that order. Their words give [2,1,4,3], illustrating the convention independently of the size assertion.",
+      "quantifiers": "For every valid p the outer range visits each candidate leader m from one through n. The predicate tests every label in the orbit read from m.",
+      "scope_and_credit": "Section 2 on preprint page 2 and journal page 3 specifies the cycle convention. The printed example 41352987 omits six and includes nine, so it illustrates the ordering convention but does not instantiate the stated eight-label domain. The definitions and the twelve-label witness use consecutive labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a fixed point, the first tested image is already m and the tail is empty. For an n-cycle the first n minus one images form the tail and the nth image is the excluded return.",
+      "clause": "singleton-cycles",
+      "conclusion": "Each selected cycle contributes its full word even if the word has length one. The requirement in both assumptions is respected on both passes.",
+      "definitions": "cycleFrom prepends m before scanning the positive iterates. takeWhile excludes the first repeated m and all later entries. Each singleton therefore contributes one copy of its label.",
+      "dependencies": "List.range starts at zero, so adding one to the iterate index includes the first image and the final possible return. The prepended label covers the empty-tail case.",
+      "hypotheses": "Starting in the label set, every iterate stays there by bijectivity. The default zero in getD is never reached. The first return occurs after at most n steps.",
+      "nonvacuity": "In the intermediate twelve-label permutation the images of three and six are themselves. Both singleton words are needed to recover the first two entries of the original permutation.",
+      "quantifiers": "The cycle rule applies to every valid starting label, including all fixed points. The positive iterates tested are one through the length of p.",
+      "scope_and_credit": "The printed cycle notation in Section 2 of both versions explicitly includes singleton cycles. The extra sentence in the bilingual assumptions makes this convention explicit without restricting the permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to one, a cut means that the first entry is one. At k equal to n minus one it means that the last entry is n. The empty prefix and the whole list are excluded.",
+      "clause": "proper-prefixes",
+      "conclusion": "Negating every such prefix equality is equivalent to irreducibility. The authors index a cut by the suffix length, and replacing that index by its complement traverses the same cuts.",
+      "definitions": "The entries in p.take k are the images of the first k labels. As the entries are distinct, they permute the first k labels exactly when their set equals that initial segment.",
+      "dependencies": "The test needs List.take and List.Perm, with distinctness obtained from membership in the symmetric group. It does not rely on any claim that a single cycle is necessary.",
+      "hypotheses": "For an invariant prefix the remaining entries are exactly the complementary labels. Subtracting k from the suffix entries gives the second permutation in a direct sum. Conversely, any nontrivial direct sum preserves its first block.",
+      "nonvacuity": "The reverse permutation starts with n, which is too large for every proper initial segment. The identity permutation gives a contrasting reducible example already at the first cut.",
+      "quantifiers": "Since p has length n, the tested range starts at one and contains n minus one integers. Every nonempty proper prefix is tested.",
+      "scope_and_credit": "Archer and Laudone define reducibility via direct sums of two nonempty permutations on page 3 in both versions. The English and Chinese prefix tests give exactly its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two length-nine examples used in the paper fall below the threshold. Sizes ten and eleven are included, and the table ending at eleven places no upper limit on the quantifier.",
+      "clause": "size-bound",
+      "conclusion": "The Lean inequality expresses the affirmative size assertion. The original wishpool_disproof proves its negation by exhibiting an admissible fixed point. This leaves the published counting lower bound intact.",
+      "definitions": "The two nested calls of theta apply the fundamental bijection to one-line permutations. This differs from composing the permutation with itself. Returning after two calls does not require least period two.",
+      "dependencies": "The original solution checks size, permutation, irreducibility and equality by decide before applying the universal assertion. The target and solution bytes match the two digests in both the original Lean receipt and its comparison record. This prior result is independent of any new admission.",
+      "hypotheses": "Only the lower bound on n, the permutation condition and irreducibility occur as premises. The paper does not require pattern avoidance here or restrict the question to sizes in its numerical table.",
+      "nonvacuity": "The permutation [3,6,11,9,7,10,4,12,8,5,2,1] ends in one, so no nonempty proper prefix contains one. Its only cycle gives [12,1,3,11,2,6,10,5,7,4,9,8]. This second list has cycles (3)(6)(11,9,7,10,4)(12,8,5,2,1), whose concatenation returns the original list.",
+      "quantifiers": "For every n at least ten and every permutation of that size, irreducibility implies failure of the fixed-point equality. Its negation needs one size and one permutation satisfying all premises and the equality.",
+      "scope_and_credit": "Archer and Laudone left the bound open in arXiv:2407.06338v1 on 8 July 2024 and repeated it after Proposition 34 in the 2025 journal version. The original 3B24 audit, line 46, already records the witness. The prior-solution citation identifies Haobo Ma (@loning), PR 2, head 03b505c08e58197654ec6092a916c17edbc9e5de, and the accepted Lean disproof. The open-question classification describes the source. This reproduction claims no new discovery.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac545416d948fb1524cd90c4bf3489a76f6cdf251124c48635d926e14109aa1e",
+  "repository": "lean4human-staging/L4H-20261225-221318-C614-ArcherLaudoneThetaSquareReproduction",
+  "reviewer_operation": "site-review-QeqlnN-Et5_efjxbDb4tA9IiRHcOmZkEpJTYyaXtNCY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper proposes that for n at least ten no irreducible permutation of the first n labels returns after two applications of the fundamental bijection. The five clauses account for the full domain, ordering and reading of cycles including singletons, every proper direct-sum cut, and the direction of the quantified nonexistence assertion. They cover the statements and assumptions in both languages. The authors give a lower bound and totals through eleven. The original Lean4Human counterexample at twelve resolves the size assertion without purporting to enumerate the fixed permutations.",
+  "source_digest": "22930923a44f00863f20c7e42e2b53ef7aa2ec9aef46df5a6d2af22ff8911a69",
+  "target_id": "proposition"
+}
