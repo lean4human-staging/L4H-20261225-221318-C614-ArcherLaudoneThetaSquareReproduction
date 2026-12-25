@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "permutation-domain",
+      "lean_fragment": "∀ n : ℕ, 10 ≤ n → ∀ p : List ℕ, p.Perm (List.range' 1 n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\pi\\in S_n$, write each disjoint cycle with its largest element first, order the cycles by increasing largest element, and erase the parentheses. Read the resulting list as the one-line notation of the fundamental bijection $\\theta(\\pi)$.",
+      "id": "cycle-order",
+      "lean_fragment": "def ArcherLaudoneThetaSquare.IsLeader (p : List ℕ) (m : ℕ) : Prop :=\n  ∀ y ∈ cycleFrom p m, y ≤ m\n\ninstance (p : List ℕ) (m : ℕ) : Decidable (ArcherLaudoneThetaSquare.IsLeader p m) := by\n  unfold ArcherLaudoneThetaSquare.IsLeader\n  infer_instance\n\n/-- The fundamental bijection reads the cycles in increasing order of their leaders. -/\ndef ArcherLaudoneThetaSquare.theta (p : List ℕ) : List ℕ :=\n  ((List.range' 1 p.length).filter fun m => decide (IsLeader p m)).flatMap (cycleFrom p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question ranges over all permutations of $[n]$. Include cycles of length one when forming $\\theta(\\pi)$.",
+      "id": "singleton-cycles",
+      "lean_fragment": "def ArcherLaudoneThetaSquare.image (p : List ℕ) (x : ℕ) : ℕ :=\n  p.getD (x - 1) 0\n\n/-- Read the cycle from `m` up to its first return to `m`. -/\ndef ArcherLaudoneThetaSquare.cycleFrom (p : List ℕ) (m : ℕ) : List ℕ :=\n  m :: ((List.range p.length).map fun i => (image p)^[i + 1] m).takeWhile (· ≠ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $\\pi$ irreducible if $\\pi(\\{1,\\ldots,k\\})\\ne\\{1,\\ldots,k\\}$ for every integer $1\\le k<n$.",
+      "id": "proper-prefixes",
+      "lean_fragment": "def ArcherLaudoneThetaSquare.Irreducible (p : List ℕ) : Prop :=\n  ∀ k ∈ List.range' 1 (p.length - 1), ¬ (p.take k).Perm (List.range' 1 k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 10$ there are no irreducible permutations $\\pi\\in S_n$ satisfying $\\theta(\\theta(\\pi))=\\pi$?",
+      "id": "size-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 10 ≤ n → ∀ p : List ℕ, p.Perm (List.range' 1 n) →\n    ArcherLaudoneThetaSquare.Irreducible p →\n    ArcherLaudoneThetaSquare.theta (ArcherLaudoneThetaSquare.theta p) ≠ p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-143844453c242d20357b5e1933c0cf8e4b7cb943",
+  "reading": {
+    "en": {
+      "contribution": "This reproduction keeps the original proposition and Lean disproof. The twelve entries form an irreducible permutation that returns after two applications. This settles the proposed size bound and leaves the general counting question separate.",
+      "credit": "Kassie Archer and Robert P. Laudone raised the size bound after Proposition 6.2 in their 2024 preprint and after Proposition 34 in the 2025 journal article. The source review for Lean4Human 3B24 already records a block of length twelve. Haobo Ma (@loning) supplied the accepted Lean disproof in PR 2.",
+      "motivation": "A permutation fixed by two applications of the fundamental bijection splits into irreducible blocks fixed by the same two applications. Archer and Laudone counted some of these permutations using blocks of lengths one, two, four and nine. Could a longer irreducible block occur?",
+      "statement": "Let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. For $\\pi\\in S_n$, write each disjoint cycle with its largest element first, order the cycles by increasing largest element, and erase the parentheses. Read the resulting list as the one-line notation of the fundamental bijection $\\theta(\\pi)$. Call $\\pi$ irreducible if $\\pi(\\{1,\\ldots,k\\})\\ne\\{1,\\ldots,k\\}$ for every integer $1\\le k<n$.\n\nIs it true that for every integer $n\\ge 10$ there are no irreducible permutations $\\pi\\in S_n$ satisfying $\\theta(\\theta(\\pi))=\\pi$?",
+      "title": "The size of irreducible permutations fixed by two iterations of the fundamental bijection"
+    },
+    "zh": {
+      "contribution": "本次复现沿用原命题和原 Lean 否证。这个十二元排列不可约，经过两次基本双射后回到自身，因而推翻了所提的长度上界。一般计数问题另列。",
+      "credit": "Kassie Archer 和 Robert P. Laudone 在 2024 年预印本命题 6.2 后和 2025 年期刊版命题 34 后提出这一长度限制。Lean4Human 正式站 3B24 的题源审核已记录一个十二元反例。Haobo Ma（@loning）在该题 PR 2 中提交了获采纳的 Lean 否证。",
+      "motivation": "一个排列经基本双射作用两次后回到自身，它的各个不可约直和分量也有这个性质。Archer 和 Laudone 用长度为一、二、四、九的分量给出了计数下界。还会出现更长的不可约分量吗？",
+      "statement": "设 $S_n$ 是 $[n]=\\{1,\\ldots,n\\}$ 的排列集合。对 $\\pi\\in S_n$，将每个不交循环的最大元素写在首位，按这些最大元素递增的顺序排列各循环，然后去掉括号。将所得列表读作排列 $\\theta(\\pi)$ 的单行记法，这就定义了基本双射。若对每个整数 $1\\le k<n$ 都有 $\\pi(\\{1,\\ldots,k\\})\\ne\\{1,\\ldots,k\\}$，则称 $\\pi$ 不可约。\n\n对每个整数 $n\\ge 10$，是否都不存在满足 $\\theta(\\theta(\\pi))=\\pi$ 的不可约排列 $\\pi\\in S_n$？",
+      "title": "基本双射二次迭代所固定的不可约排列的长度"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261225-221318-C614-ArcherLaudoneThetaSquareReproduction",
+  "review_scope": {
+    "boundary_cases": "The bound includes ten and excludes nine, where the authors exhibit two irreducible examples. A fixed label contributes a singleton cycle. A cycle containing all n labels first returns on the last of the n tested steps. Both extreme proper prefix lengths are tested.",
+    "correspondence": {
+      "conclusion": "The proposed bound says that every such irreducible permutation differs from its image after two applications of the fundamental bijection. Equality for one admissible permutation refutes the bound.",
+      "correspondence": "The Chinese and English statements use the same threshold and image-set criterion. List.Perm gives the symmetric group, the maximum of each orbit selects its cycle word, and the prefix test rules out exactly the direct-sum cuts. The final inequality in Lean expresses the proposed nonexistence.",
+      "definitions": "A one-line list gives the images of labels in order. Read each cycle forward starting with its maximum, concatenate the cycles in increasing order of their maxima and interpret the result as another one-line permutation. Irreducibility excludes a direct sum of two nonempty permutations.",
+      "hypotheses": "The authors consider every permutation of the first n positive integers for each integer n at least ten. The size assertion restricts these permutations only by irreducibility. Section 6 explicitly drops pattern avoidance.",
+      "reviewer": "site-review-QeqlnN-Et5_efjxbDb4tA9IiRHcOmZkEpJTYyaXtNCY",
+      "scope": "Review the size assertion following the proof of Proposition 6.2 on page 20 of arXiv:2407.06338v1 and the proof of Proposition 34 on page 23 of the journal version. Question 6.1 and its journal counterpart Question 33 ask for counts. Describing all cycles and counting fixed points of arbitrary iterates are separate tasks.",
+      "source_statement": "Is it true that for every integer $n\\ge 10$ there are no irreducible permutations $\\pi\\in S_n$ satisfying $\\theta(\\theta(\\pi))=\\pi$?"
+    },
+    "dependencies": "Target.lean imports list lookup, list permutations, ranges and function iteration from Mathlib. It defines the transformation independently of any counting result. Solution.lean imports Target and checks the concrete witness by decision procedures. The supplied original receipt records Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "The natural number n ranges from ten upwards. A list p has exactly the labels one through n once each. A prefix length k runs from one through n minus one. Each cycle starts at a label in the same set.",
+    "nonvacuity": "The reverse permutation satisfies every premise for each allowed size. At size twelve the submitted permutation ends in one, so every nonempty proper prefix misses one. Reading its cycles twice gives the original permutation.",
+    "preparer": "site-publication-143844453c242d20357b5e1933c0cf8e4b7cb943",
+    "reviewer": "site-review-QeqlnN-Et5_efjxbDb4tA9IiRHcOmZkEpJTYyaXtNCY",
+    "source_sha256": "22930923a44f00863f20c7e42e2b53ef7aa2ec9aef46df5a6d2af22ff8911a69",
+    "target_digest": "de2702738696a5fccb2458823230e1af1db1c78168456e432c18dbc8f9220bdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "arXiv:2407.06338v1, Section 6, p. 20 after Proposition 6.2. The definitions are in Section 2, pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Archer and Laudone prove the lower bound in Proposition 6.2 using irreducible permutations of sizes 1, 2, 4 and 9 fixed by the square of the fundamental bijection. They report the total numbers of fixed permutations through size 11. Lean4Human topic L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit documents the witness in its source review. The accepted proof by @loning, PR 2, disproves the size assertion. The same target and solution are reproduced here without any claim to a separate discovery.",
+    "revision": "143844453c242d20357b5e1933c0cf8e4b7cb943",
+    "sha256": "22930923a44f00863f20c7e42e2b53ef7aa2ec9aef46df5a6d2af22ff8911a69"
+  },
+  "source_digest": "22930923a44f00863f20c7e42e2b53ef7aa2ec9aef46df5a6d2af22ff8911a69",
+  "sources": {
+    "README.md": {
+      "sha256": "22930923a44f00863f20c7e42e2b53ef7aa2ec9aef46df5a6d2af22ff8911a69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.GetD\nimport Mathlib.Data.List.Perm.Basic\nimport Mathlib.Data.List.Range\nimport Mathlib.Logic.Function.Iterate\n\n/-- The image of the label `x` in a one-line permutation of `{1, …, n}`. -/\ndef ArcherLaudoneThetaSquare.image (p : List ℕ) (x : ℕ) : ℕ :=\n  p.getD (x - 1) 0\n\n/-- Read the cycle from `m` up to its first return to `m`. -/\ndef ArcherLaudoneThetaSquare.cycleFrom (p : List ℕ) (m : ℕ) : List ℕ :=\n  m :: ((List.range p.length).map fun i => (image p)^[i + 1] m).takeWhile (· ≠ m)\n\n/-- A cycle leader is the largest element of its cycle. -/\ndef ArcherLaudoneThetaSquare.IsLeader (p : List ℕ) (m : ℕ) : Prop :=\n  ∀ y ∈ cycleFrom p m, y ≤ m\n\ninstance (p : List ℕ) (m : ℕ) : Decidable (ArcherLaudoneThetaSquare.IsLeader p m) := by\n  unfold ArcherLaudoneThetaSquare.IsLeader\n  infer_instance\n\n/-- The fundamental bijection reads the cycles in increasing order of their leaders. -/\ndef ArcherLaudoneThetaSquare.theta (p : List ℕ) : List ℕ :=\n  ((List.range' 1 p.length).filter fun m => decide (IsLeader p m)).flatMap (cycleFrom p)\n\n/-- A permutation is irreducible if no nonempty proper prefix permutes the first labels. -/\ndef ArcherLaudoneThetaSquare.Irreducible (p : List ℕ) : Prop :=\n  ∀ k ∈ List.range' 1 (p.length - 1), ¬ (p.take k).Perm (List.range' 1 k)\n\n/-- Archer–Laudone, arXiv:2407.06338v1, the question after Proposition 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 10 ≤ n → ∀ p : List ℕ, p.Perm (List.range' 1 n) →\n    ArcherLaudoneThetaSquare.Irreducible p →\n    ArcherLaudoneThetaSquare.theta (ArcherLaudoneThetaSquare.theta p) ≠ p\n",
+    "state": "preparing",
+    "target_digest": "de2702738696a5fccb2458823230e1af1db1c78168456e432c18dbc8f9220bdc"
+  },
+  "target_id": "proposition"
+}
