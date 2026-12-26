@@ -1,0 +1,163 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A two-cycle of the fundamental bijection on twelve letters},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Irreducible fixed points of the square of the fundamental bijection}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A two-cycle of the fundamental bijection\\on twelve letters}
+\author{\href{https://orcid.org/0009-0008-4944-977X}{Haobo Ma}\\\small\texttt{@loning}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{\small 26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Archer and Laudone suggested that every irreducible permutation fixed
+by the square of the fundamental bijection has at most nine letters.
+We explain a counterexample recorded in Lean4Human problem 3B24.
+A twelve-cycle and a permutation with four cycles exchange places
+under the bijection. Reading their cycles gives a short certificate
+that can be checked by hand. The two permutations also give an extra
+term in the published lower bound for the number of fixed points.
+\end{abstract}
+
+\section{Two ways to read the same letters}
+Write a permutation $p$ of $[n]=\{1,\ldots,n\}$ as the list
+$[p(1),\ldots,p(n)]$. In cycle notation, put the largest entry of
+each cycle first, keep the one-element cycles, and order the cycles by
+increasing first entry. Erase the parentheses and read the resulting
+word as a new list of images. This is the fundamental bijection
+$\theta$ of~\cite[\S2]{AL}. A permutation is \emph{irreducible} if
+no proper nonempty prefix of length $k$ contains exactly $[k]$.
+
+The proposed bound after Proposition~34 of~\cite{AL} concerns all
+permutations, with no pattern restriction. The following example
+appears in the original source audit and Lean disproof~\cite{L4H}.
+
+\begin{theorem}\label{pair}
+There are two distinct irreducible permutations $p,q$ of $[12]$
+with $\theta(p)=q$ and $\theta(q)=p$.
+\end{theorem}
+\begin{proof}
+Start with the one-line permutation
+\[
+ p=[3,6,11,9,7,10,4,12,8,5,2,1].
+\]
+Following the images of $12$ until the first return visits every
+letter, giving the single cycle
+\[
+ (12,1,3,11,2,6,10,5,7,4,9,8).
+\]
+Erasing the parentheses gives
+$q=[12,1,3,11,2,6,10,5,7,4,9,8]$.
+Now $q$ fixes $3$ and $6$. Its complete cycle notation is
+\[
+ (3)(6)(11,9,7,10,4)(12,8,5,2,1).
+\]
+The leaders are in increasing order. Erasing the parentheses recovers
+$p$. The two lists start with different letters, so the period is two.
+Every proper prefix of $p$ misses $1$, and every nonempty prefix of
+$q$ contains $12$. Neither permutation admits a proper cut.
+\end{proof}
+
+\section{Two more choices for the last block}
+Let $f_n$ count the permutations of $[n]$ fixed by $\theta^2$, with
+$f_0=1$ for the empty word. For $u$ of length $a$, the direct sum
+$u\oplus v$ appends to $u$ the word obtained by adding $a$ to
+each letter of $v$. The cycle leaders of $u$ precede all the shifted
+leaders of $v$, so $\theta(u\oplus v)=\theta(u)\oplus\theta(v)$.
+
+\begin{corollary}
+For every $n\ge12$,
+\[
+ f_n\ \ge\ f_{n-1}+f_{n-2}+2f_{n-4}+2f_{n-9}+2f_{n-12}.
+\]
+\end{corollary}
+\begin{proof}
+The six irreducible words in~\cite[Prop.~34]{AL} are
+$1,21,3421,4132,637948521,916823754$. Add $p,q$ from
+Theorem~\ref{pair}. For each of these eight words $v$ of length $j$,
+append $v$ by direct sum to any of the $f_{n-j}$ fixed words.
+The result is fixed by $\theta^2$. Its greatest proper cut, allowing
+the cut at zero, is exactly $n-j$, since any later cut would split $v$.
+We can therefore recover both $v$ and the preceding word. All eight
+families are disjoint, giving the bound.
+\end{proof}
+At $n=12$ the table in~\cite{AL} gives
+$f_{12}\ge 502+271+2(78)+2(3)+2=937$.
+He~\cite{H} describes a separate counting method
+for general iterates. Newton's order-twelve table~\cite{N} concerns
+permutations avoiding a pattern of length three. The word $p$ contains
+all six. Here is one triple of positions for each pattern.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Pattern & $123$ & $132$ & $213$ & $231$ & $312$ & $321$\\
+Positions & $(1,2,3)$ & $(1,2,7)$ & $(2,7,8)$ & $(1,2,11)$ & $(2,7,10)$ & $(1,11,12)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What Lean checks}
+The \href{https://github.com/lean4human-staging/L4H-20261225-221318-C614-ArcherLaudoneThetaSquareReproduction/blob/143844453c242d20357b5e1933c0cf8e4b7cb943/lean/targets/proposition/Target.lean}{frozen target} asserts the absence of an irreducible fixed
+point of $\theta^2$ for every $n\ge10$. Its negation needs just $p$.
+The \href{https://github.com/lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit/blob/03b505c08e58197654ec6092a916c17edbc9e5de/lean/proofs/proposition/Solution.lean}{original
+Lean file} uses \texttt{decide} to check the labels, every proper
+prefix, and the two applications of the cycle-reading function.
+The \href{https://github.com/lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit/actions/runs/48243640285/attempts/1}{original check}
+and a repeat compilation used Lean 4.35.0. The formal result is the
+disproof using $p$. The arguments for the exact period, the
+irreducibility of $q$, the counting bound and the comparison
+with~\cite{N} lie outside the formal statement.
+
+\paragraph{Contributions and responsibility.}
+Haobo Ma submitted the Lean disproof as \texttt{@loning} in
+\href{https://github.com/lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit/pull/2}{PR~2}.
+The earlier \href{https://github.com/lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit/blob/fc468dc44a1a4fa399046a3d6c4ad7dd11fd4c10/lean/preparation/proposition/audit.json\#L46}{source audit}
+already records $p$. We make no priority claim. Ma used Codex
+(\texttt{gpt-6.3-astra}) with The Omega Institute's
+\href{https://github.com/the-omega-institute/lean4human-agent-skills/tree/492429ec8b8010ff1e310433b5f851bf166d4606/skills}{Prove and PR Paper skills}
+to trace the cycles, derive the term $2f_{n-12}$ and draft this note.
+In the project's verification workflow, other Codex sessions checked
+the bilingual target against both editions of~\cite{AL}, the Lean
+argument, the last cut and the bound $937$. Lean4Human hosted the proof
+and ran the checks. \href{https://github.com/loning}{Haobo Ma}
+takes responsibility for the accuracy of this note and handles questions
+and corrections. Released under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}\small
+\bibitem{AL} K. Archer and R. P. Laudone.
+\emph{Pattern Avoidance and the Fundamental Bijection}.
+\href{https://doi.org/10.37236/13748}{Electron. J. Combin. 32(4), P4.19 (2025)},
+p.~23. See also \href{https://arxiv.org/pdf/2407.06338v1\#page=20}{arXiv:2407.06338v1,
+p.~20, after Proposition~6.2}.
+\bibitem{L4H} Lean4Human, problem 3B24.
+\href{https://github.com/lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit/pull/1}{Source review} and
+\href{https://github.com/lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit/commit/03b505c08e58197654ec6092a916c17edbc9e5de}{Lean disproof submitted by \texttt{@loning}},
+9 December 2026. The original proof is reused unchanged under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{N} T. Newton. \emph{Periodic Obstructions to Pattern-Avoiding
+Fixed-Point Equivalences under the Fundamental Bijection}.
+\href{https://doi.org/10.5281/zenodo.24876832}{Zenodo (2026)}, Table~2.
+\bibitem{H} Z. He. \emph{Return counts and a pointwise obstruction for the
+fundamental bijection}. \href{https://api.datacite.org/dois/10.5281/zenodo.25033301}{DataCite abstract, 10 December 2026}.
+\end{thebibliography}
+\end{document}
