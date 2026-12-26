@@ -72,6 +72,10 @@ Now $q$ fixes $3$ and $6$. Its complete cycle notation is
 \[
  (3)(6)(11,9,7,10,4)(12,8,5,2,1).
 \]
+The leaders of the five-cycles of $q$ are $11$ and $12$. Starting at
+$11$ gives $11\mapsto9\mapsto7\mapsto10\mapsto4\mapsto11$. The remaining
+five moving letters form the cycle starting at $12$. The two fixed
+points of $q$ therefore supply the first two letters of $p$.
 The leaders are in increasing order. Erasing the parentheses recovers
 $p$. The two lists start with different letters, so the period is two.
 Every proper prefix of $p$ misses $1$, and every nonempty prefix of
@@ -135,7 +139,7 @@ The earlier \href{https://github.com/lean4human/L4H-20261209-052331-3B24-ArcherL
 already records $p$. We make no priority claim. Ma used Codex
 (\texttt{gpt-6.3-astra}) with The Omega Institute's
 \href{https://github.com/the-omega-institute/lean4human-agent-skills/tree/492429ec8b8010ff1e310433b5f851bf166d4606/skills}{Prove and PR Paper skills}
-to trace the cycles, derive the term $2f_{n-12}$ and draft this note.
+to trace the cycles, derive the term $2f_{n-12}$ and draft this note. This revision traces the five-cycle of $11$ explicitly.
 In the project's verification workflow, other Codex sessions checked
 the bilingual target against both editions of~\cite{AL}, the Lean
 argument, the last cut and the bound $937$. Lean4Human hosted the proof
@@ -162,4 +166,4 @@ fundamental bijection}. \href{https://api.datacite.org/dois/10.5281/zenodo.25033
 \end{thebibliography}
 \end{document}
 
-% Lean4Human-Zenodo-v1 {"title":"A two-cycle of the fundamental bijection on twelve letters","abstract":"Archer and Laudone suggested that every irreducible permutation fixed by the square of the fundamental bijection has at most nine letters. We explain a counterexample recorded in Lean4Human problem 3B24. A twelve-cycle and a permutation with four cycles exchange places under the bijection. Reading their cycles gives a short certificate that can be checked by hand. The two permutations also give an extra term in the published lower bound for the number of fixed points.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Submitted the original Lean disproof and used Codex to trace the two-cycle, derive the counting term and write this note. Responsible for accuracy and corrections."}],"project_contribution":"The Omega Institute research workflow supported the derivation and independent checks of the bilingual target, proof and counting argument.","ai_use":"Haobo Ma used Codex (gpt-6.3-astra) for research, Lean verification and drafting. Other Codex sessions checked the sources and the scope of the results."}
+% Lean4Human-Zenodo-v1 {"title":"A two-cycle of the fundamental bijection on twelve letters","abstract":"Archer and Laudone suggested that every irreducible permutation fixed by the square of the fundamental bijection has at most nine letters. We explain a counterexample recorded in Lean4Human problem 3B24. A twelve-cycle and a permutation with four cycles exchange places under the bijection. Reading their cycles gives a short certificate that can be checked by hand. The two permutations also give an extra term in the published lower bound for the number of fixed points.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Submitted the original Lean disproof and used Codex to trace the two-cycle, derive the counting term and revise the cycle explanation. Responsible for accuracy and corrections."}],"project_contribution":"The Omega Institute research workflow supported the derivation and independent checks of the bilingual target, proof and counting argument.","ai_use":"Haobo Ma used Codex (gpt-6.3-astra) for research, Lean verification and drafting. Other Codex sessions checked the sources and the scope of the results."}
